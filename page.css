@@ -1,11 +1,11 @@
-/* The flowing field (field.js) is a dark bluish/purple canvas, so every page is
-   dark now — a light scheme would leave the text unreadable over it. */
+/* Flat deep-lavender ground on every page — no animated background. The only
+   motion on the site is the Truchet band on the landing page. */
 :root {
-  --bg: #0b0a19;
+  --bg: #2a2444;
   --fg: #e8e6f2;
   --muted: #9791b0;
   --accent: #6ee7b7;
-  --line: rgba(158, 145, 220, 0.22);
+  --line: rgba(190, 180, 232, 0.26);
 }
 
 * { box-sizing: border-box; }
@@ -19,12 +19,11 @@ body.leaving { animation: none; opacity: 0; transition: opacity 0.3s ease; }
   body, body.leaving { animation: none; transition: none; opacity: 1; }
 }
 
-/* base colour lives on <html> so the field canvas (z-index: -1) shows through body */
 html { background: var(--bg); }
 
 body {
   margin: 0;
-  background: transparent;
+  background: var(--bg);
   color: var(--fg);
   font-family: "SFMono-Regular", "Menlo", "Consolas", "Liberation Mono",
     "Courier New", monospace;
@@ -33,26 +32,13 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-/* soft veil so body text stays readable over the field without hiding it */
-body::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: 0;
-  background: radial-gradient(
-    70vmax 60vmax at 50% 40%,
-    rgba(6, 5, 18, 0.6),
-    rgba(6, 5, 18, 0.32) 70%
-  );
-}
 
 .wrap {
   position: relative;
   z-index: 1;
   max-width: 600px;
   margin: 0 auto;
-  padding: 6vh 24px 12vh;
+  padding: 6vh 24px 8vh;
   text-align: center;
 }
 
@@ -201,28 +187,3 @@ a.link:hover { color: var(--accent); }
   font-style: italic;
 }
 
-/* key legend footer (shown on every page) */
-.keys {
-  position: fixed;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 6px 16px;
-  padding: 12px 16px;
-  font-size: 0.74rem;
-  color: var(--muted);
-  background: linear-gradient(to top, rgba(6, 5, 18, 0.82) 55%, transparent);
-  z-index: 5;
-}
-.keys span { white-space: nowrap; }
-.keys kbd {
-  color: var(--accent);
-  border: 1px solid var(--line);
-  border-radius: 4px;
-  padding: 1px 6px;
-  margin-right: 5px;
-  font-family: inherit;
-}

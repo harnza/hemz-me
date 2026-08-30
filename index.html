@@ -5,149 +5,95 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 <title>hamza asdairi</title>
+<link rel="stylesheet" href="page.css" />
 <style>
-  :root {
-    --fg: #f2f2f2;
-    --muted: #b8b8b8;
-    --accent: #6ee7b7;
-  }
-
-  * { box-sizing: border-box; }
-
-  /* base colour lives on <html> so the field canvas (z-index: -1) shows through body */
-  html { background: #0b0a19; }
-
-  @keyframes pageIn { from { opacity: 0; } to { opacity: 1; } }
-  body { animation: pageIn 0.35s ease both; }
-  body.leaving { animation: none; opacity: 0; transition: opacity 0.3s ease; }
-  @media (prefers-reduced-motion: reduce) {
-    body, body.leaving { animation: none; transition: none; opacity: 1; }
-  }
-
+  /* the landing page centres itself in the viewport instead of using .wrap */
   body {
-    margin: 0;
     min-height: 100vh;
-    color: var(--fg);
-    font-family: "SFMono-Regular", "Menlo", "Consolas", "Liberation Mono",
-      "Courier New", monospace;
-
-    background: transparent;
-
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    text-align: center;
     padding: 24px;
+    text-align: center;
   }
 
-  /* soft veil so text stays readable over the field without hiding it */
-  body::before {
-    content: "";
-    position: fixed;
-    inset: 0;
-    pointer-events: none;
-    background: radial-gradient(
-      60vmax 60vmax at 50% 45%,
-      rgba(6, 5, 18, 0.42),
-      rgba(6, 5, 18, 0.18) 70%
-    );
-    z-index: 0;
-  }
-
-  /* max-width keeps the now-horizontal nav from sizing this to max-content and
-     overflowing the viewport on narrow screens */
   .content { position: relative; z-index: 1; max-width: 100%; }
 
-  .avatar {
-    display: block;
-    width: 120px;
-    height: 120px;
-    object-fit: cover;
-    border-radius: 14px;
-    border: 1px solid rgba(255, 255, 255, 0.25);
-    margin: 0 auto 22px;
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
-  }
-
+  /* plain name, no "# " prefix that page.css gives section headings */
   .name {
-    font-size: clamp(1.4rem, 5vw, 2.2rem);
+    font-size: clamp(1.05rem, 2.4vw, 1.25rem);
     font-weight: 700;
-    letter-spacing: -0.5px;
-    margin: 0 0 28px;
+    letter-spacing: -0.2px;
+    margin: 0 0 22px;
+    color: var(--fg);
     text-shadow: 0 2px 12px rgba(0, 0, 0, 0.6);
   }
+  .name::before { content: none; }
 
-  nav {
-    display: flex;
-    flex-direction: row;
-    flex-wrap: wrap;      /* stack again if the screen is too narrow for one row */
-    gap: 12px;
-    align-items: center;
-    justify-content: center;
-  }
+  .bio p { margin: 0 auto 14px; max-width: 58ch; }
 
-  nav a {
-    color: var(--fg);
-    text-decoration: none;
-    font-size: 0.95rem;
-    padding: 6px 14px;
-    border: 1px solid rgba(255, 255, 255, 0.35);
-    border-radius: 4px;
-    background: rgba(0, 0, 0, 0.25);
-    transition: color 0.15s, border-color 0.15s, background 0.15s;
-    backdrop-filter: blur(2px);
-  }
-  nav a:hover {
-    color: var(--accent);
-    border-color: var(--accent);
-    background: rgba(0, 0, 0, 0.5);
-  }
-
-  .keys {
-    position: fixed;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    z-index: 2;
+  /* words, not buttons: " interests * undertakings " */
+  .home-nav {
     display: flex;
     flex-wrap: wrap;
+    align-items: baseline;
     justify-content: center;
-    gap: 6px 16px;
-    padding: 12px 16px;
-    font-size: 0.74rem;
-    color: var(--muted);
-    background: linear-gradient(to top, rgba(6, 5, 18, 0.75), transparent);
+    gap: 0 26px;
+    margin: 34px 0 0;
+    font-size: 1rem;
   }
-  .keys span { white-space: nowrap; }
-  .keys kbd {
-    color: var(--accent);
-    border: 1px solid rgba(255, 255, 255, 0.35);
-    border-radius: 4px;
-    padding: 1px 6px;
-    margin-right: 5px;
-    font-family: inherit;
+  .home-nav a {
+    color: var(--fg);
+    text-decoration: none;
+    padding: 2px 0;
+    border-bottom: 1px solid transparent;
+    transition: color 0.15s, border-color 0.15s;
+  }
+  .home-nav a:hover,
+  .home-nav a:focus-visible { color: var(--accent); border-bottom-color: var(--accent); }
+
+  /* Truchet band: fades out at both ends so it reads as a passing sequence
+     rather than a block with hard edges */
+  .truchet {
+    display: block;
+    width: min(520px, 100%);
+    height: 88px;
+    margin: 34px auto 0;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 16%, #000 84%, transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 16%, #000 84%, transparent);
   }
 </style>
 </head>
-<body data-keys="w d l">
+<body>
   <div class="content">
-    <img class="avatar" src="profile.jpg" alt="hamza asdairi" />
     <h1 class="name">hamza asdairi</h1>
-    <nav>
-      <a href="who-i-am.html">[ who i am ]</a>
-      <a href="what-im-doing.html">[ what i'm doing ]</a>
-      <a href="things-i-like.html">[ things i like ]</a>
+
+    <div class="bio">
+      <p>
+        Hi, I'm Hamza. I've always loved science and solving hard problems
+        since youth, now I adventure through dentistry, all kinds of
+        research, and AI. Born to native Moroccan parents, it is my mission to
+        take advantage of the resources they never had. In my free time, you
+        can find me playing soccer and chess, or grabbing a coffee with
+        friends.
+      </p>
+      <p>
+        <a class="link" href="https://www.linkedin.com/in/hvmza/" target="_blank" rel="noopener">linkedin</a>,
+        <a class="link" href="https://github.com/harnza" target="_blank" rel="noopener">github</a>,
+        <a class="link" href="mailto:hamzaasdairi15@gmail.com">email</a>
+      </p>
+    </div>
+
+    <nav class="home-nav">
+      <a href="things-i-like.html">[interests]</a>
+      <a href="what-im-doing.html">[undertakings]</a>
     </nav>
+
+    <canvas id="truchet" class="truchet" aria-hidden="true"></canvas>
   </div>
 
-  <footer class="keys">
-    <span><kbd>w</kbd>who</span>
-    <span><kbd>d</kbd>doing</span>
-    <span><kbd>l</kbd>likes</span>
-  </footer>
-
-  <script src="field.js"></script>
+  <script src="truchet.js"></script>
   <script src="keys.js"></script>
 </body>
 </html>
