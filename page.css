@@ -79,7 +79,7 @@ a.link:hover { color: var(--accent); }
 .entry .when { color: var(--muted); font-size: 0.82rem; }
 .entry .what { margin: 2px 0 0; }
 
-/* numbered "what i'm doing" list -> [1] [2] ... */
+/* numbered "undertakings" list -> [1] [2] ... */
 .numbered {
   list-style: none;
   padding: 0;
@@ -103,11 +103,11 @@ a.link:hover { color: var(--accent); }
   font-weight: 700;
 }
 
-/* resume link under the "what i'm doing" list */
+/* resume link under the "undertakings" list */
 .resume-line { margin-top: 24px; }
 .resume-line .arrow { color: var(--accent); font-weight: 700; margin-right: 4px; }
 
-/* symmetric "things i like" grid */
+/* symmetric "interests" grid */
 .grid {
   display: flex;
   flex-wrap: wrap;
@@ -145,7 +145,7 @@ a.link:hover { color: var(--accent); }
 }
 .thing .label {
   margin-top: 9px;
-  font-size: 0.9rem;
+  font-size: 0.82rem;
   color: var(--muted);
   text-align: center;
 }
