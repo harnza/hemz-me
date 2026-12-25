@@ -1,51 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Truchet tiling">
-  <!-- A 3x3 block of the Truchet tiling that scrolls under the landing page nav.
-       Each tile carries quarter-arcs on two opposite corners, orientation picked
-       per tile, so arcs meet across every tile edge and chain into the long
-       winding curves the pattern is known for.
-
-       3x3 is the deliberate middle of a tradeoff: 2x2 has only one junction and
-       can't show a curve at all, while 4x4 collapses into texture by 32px. This
-       holds its shape down to tab size and reads as the real pattern above it.
-       Coordinates are thirds of 64, hence the repeating 10.6667 / 21.3333.
-
-       Arcs are clipped to the rounded rect so they terminate flat against the
-       edge, the way a tile meets its neighbour in the band. -->
-  <defs>
-    <linearGradient id="ground" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#332b52" />
-      <stop offset="1" stop-color="#241f3c" />
-    </linearGradient>
-    <clipPath id="card">
-      <rect width="64" height="64" rx="14" />
-    </clipPath>
-  </defs>
-
-  <rect width="64" height="64" rx="14" fill="url(#ground)" />
-
-  <g clip-path="url(#card)" fill="none" stroke-linecap="butt" stroke-width="3.6">
-    <g stroke="#bcb0e8" stroke-opacity="0.62">
-      <path d="M10.6667 0 A10.6667 10.6667 0 0 1 0 10.6667" />
-      <path d="M10.6667 21.3333 A10.6667 10.6667 0 0 1 21.3333 10.6667" />
-      <path d="M32 0 A10.6667 10.6667 0 0 0 42.6667 10.6667" />
-      <path d="M21.3333 10.6667 A10.6667 10.6667 0 0 1 32 21.3333" />
-      <path d="M53.3333 0 A10.6667 10.6667 0 0 0 64 10.6667" />
-      <path d="M42.6667 10.6667 A10.6667 10.6667 0 0 1 53.3333 21.3333" />
-      <path d="M10.6667 21.3333 A10.6667 10.6667 0 0 0 21.3333 32" />
-      <path d="M0 32 A10.6667 10.6667 0 0 1 10.6667 42.6667" />
-      <path d="M32 21.3333 A10.6667 10.6667 0 0 1 21.3333 32" />
-      <path d="M32 42.6667 A10.6667 10.6667 0 0 1 42.6667 32" />
-      <path d="M53.3333 21.3333 A10.6667 10.6667 0 0 1 42.6667 32" />
-      <path d="M53.3333 42.6667 A10.6667 10.6667 0 0 1 64 32" />
-      <path d="M10.6667 42.6667 A10.6667 10.6667 0 0 1 0 53.3333" />
-      <path d="M10.6667 64 A10.6667 10.6667 0 0 1 21.3333 53.3333" />
-      <path d="M53.3333 42.6667 A10.6667 10.6667 0 0 1 42.6667 53.3333" />
-      <path d="M53.3333 64 A10.6667 10.6667 0 0 1 64 53.3333" />
-    </g>
-    <!-- one run picked out in the accent, echoing the mint tiles in the band -->
-    <g stroke="#6ee7b7">
-      <path d="M32 42.6667 A10.6667 10.6667 0 0 0 42.6667 53.3333" />
-      <path d="M21.3333 53.3333 A10.6667 10.6667 0 0 1 32 64" />
-    </g>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Molar with fluted roots">
+  <!-- simplified version of the molar on the home page -->
+  <rect width="64" height="64" fill="#F1F3F2" />
+  <g fill="none" stroke="#3F5F8A" stroke-width="3" stroke-linejoin="round">
+    <path d="M15 32C13 27 9 24 9 17C9 10 14 5 20 5C26 5 28 10 32 10C36 10 38 5 44 5C50 5 55 10 55 17C55 24 51 27 49 32" />
+    <path d="M11 33.5H53" />
+    <path d="M15 34L18 59H26L29 34M35 34L38 59H46L49 34" />
+    <path stroke-width="2" d="M22 38V55M42 38V55M12 20H52" />
   </g>
 </svg>

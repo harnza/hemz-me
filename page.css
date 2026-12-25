@@ -1,189 +1,117 @@
-/* Flat deep-lavender ground on every page — no animated background. The only
-   motion on the site is the Truchet band on the landing page. */
+/* Shared by every page. Bodoni Moda is for the name and page titles only;
+   Source Serif 4 sets everything else. */
+@font-face {
+  font-family: "Bodoni Moda";
+  src: url("fonts/bodoni-moda.woff2") format("woff2");
+  font-weight: 400 500;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Source Serif 4";
+  src: url("fonts/source-serif-4.woff2") format("woff2");
+  font-weight: 400 600;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Source Serif 4";
+  src: url("fonts/source-serif-4-italic.woff2") format("woff2");
+  font-weight: 400 600;
+  font-style: italic;
+  font-display: swap;
+}
+
 :root {
-  --bg: #2a2444;
-  --fg: #e8e6f2;
-  --muted: #9791b0;
-  --accent: #6ee7b7;
-  --line: rgba(190, 180, 232, 0.26);
+  --bg: #F1F3F2;
+  --text: #1E2430;
+  --accent: #3F5F8A;
+  --muted: #5E6673;
+  --line: #C9CFD4;
 }
 
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
-
-/* page fade transition */
-@keyframes pageIn { from { opacity: 0; } to { opacity: 1; } }
-body { animation: pageIn 0.35s ease both; }
-body.leaving { animation: none; opacity: 0; transition: opacity 0.3s ease; }
-@media (prefers-reduced-motion: reduce) {
-  body, body.leaving { animation: none; transition: none; opacity: 1; }
-}
-
-html { background: var(--bg); }
 
 body {
   margin: 0;
   background: var(--bg);
-  color: var(--fg);
-  font-family: "SFMono-Regular", "Menlo", "Consolas", "Liberation Mono",
-    "Courier New", monospace;
-  font-size: 15px;
-  line-height: 1.7;
-  -webkit-font-smoothing: antialiased;
+  color: var(--text);
+  font-family: "Source Serif 4", Georgia, serif;
+  font-size: 1.1875rem;
+  line-height: 1.6;
 }
-
-
-.wrap {
-  position: relative;
-  z-index: 1;
-  max-width: 600px;
-  margin: 0 auto;
-  padding: 6vh 24px 8vh;
-  text-align: center;
-}
-
-.back {
-  color: var(--muted);
-  text-decoration: none;
-  font-size: 0.85rem;
-}
-.back:hover { color: var(--accent); }
 
 h1 {
-  font-size: 1.2rem;
-  font-weight: 700;
-  margin: 28px 0 24px;
+  margin: 0;
+  font-family: "Bodoni Moda", Didot, "Times New Roman", serif;
+  font-weight: 400;
+  font-size: clamp(2.75rem, 9vw, 4.25rem);
+  line-height: 1.08;
+  letter-spacing: -0.01em;
+  font-variation-settings: "opsz" 28; /* keeps the hairlines visible on screens */
+}
+h2 { margin: 0; text-wrap: balance; font-size: 1.1875rem; font-weight: 600; line-height: 1.4; }
+p { margin: 0; }
+
+/* links: thin underline that darkens on hover */
+a {
   color: var(--accent);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-decoration-color: var(--accent);
+  text-underline-offset: 0.22em;
 }
-h1::before { content: "# "; color: var(--muted); }
+a:hover { color: var(--text); text-decoration-color: var(--text); }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
 
-p { margin: 0 auto 14px; max-width: 60ch; }
+nav { display: flex; flex-wrap: wrap; gap: 0 clamp(0.9rem, 4vw, 1.5rem); }
+nav a { padding: 0.3rem 0; }
+nav a[aria-current] { color: var(--text); text-decoration-color: var(--text); }
 
-ul { list-style: none; padding: 0; margin: 0; }
-ul li { padding: 4px 0 4px 22px; position: relative; }
-ul li::before {
-  content: "›";
-  position: absolute;
-  left: 4px;
-  color: var(--accent);
-}
-
-a.link {
-  color: var(--fg);
-  text-decoration: none;
-  border-bottom: 1px solid var(--accent);
-}
-a.link:hover { color: var(--accent); }
-
-.entry { margin-bottom: 18px; }
-.entry .when { color: var(--muted); font-size: 0.82rem; }
-.entry .what { margin: 2px 0 0; }
-
-/* numbered "undertakings" list -> [1] [2] ... */
-.numbered {
-  list-style: none;
-  padding: 0;
-  margin: 28px auto 0;
-  max-width: 56ch;
-  text-align: left;
-  display: inline-block;
-  counter-reset: item;
-}
-.numbered li {
-  counter-increment: item;
-  position: relative;
-  padding: 8px 0 8px 46px;
-}
-.numbered li::before {
-  content: "[" counter(item) "]";
-  position: absolute;
-  left: 0;
-  top: 8px;
-  color: var(--accent);
-  font-weight: 700;
-}
-
-/* resume link under the "undertakings" list */
-.resume-line { margin-top: 24px; }
-.resume-line .arrow { color: var(--accent); font-weight: 700; margin-right: 4px; }
-
-/* symmetric "interests" grid */
-.grid {
+/* ---- home: centered like a title page ---- */
+.home {
+  min-height: 100vh;
   display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 28px 30px;
-  max-width: 540px;
-  margin: 34px auto 0;
-}
-
-.thing {
-  position: relative;
-  display: inline-block;
-  width: 150px;
-  text-decoration: none;
-  color: var(--fg);
-  transition: transform 0.15s ease;
-}
-.thing .num {
-  position: absolute;
-  top: 7px;
-  left: 7px;
-  font-size: 0.72rem;
-  color: var(--accent);
-  background: rgba(0, 0, 0, 0.55);
-  border-radius: 4px;
-  padding: 0 5px;
-}
-.thing .thumb {
-  width: 150px;
-  height: 150px;
-  border-radius: 12px;
-  border: 1px solid var(--line);
-  background: #171432 center / cover no-repeat;
-  background-image: linear-gradient(135deg, #1d1a3d, #2a2456);
-}
-.thing .label {
-  margin-top: 9px;
-  font-size: 0.82rem;
-  color: var(--muted);
-  text-align: center;
-}
-/* phrase is hidden on the grid; it only appears in the lightbox */
-.thing .phrase { display: none; }
-.thing:hover { transform: translateY(-4px) scale(1.03); }
-.thing:hover .thumb { border-color: var(--accent); }
-.thing:hover .label { color: var(--accent); }
-
-/* full-image lightbox */
-.lightbox {
-  position: fixed;
-  inset: 0;
-  z-index: 50;
-  display: none;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: 24px;
-  background: rgba(0, 0, 0, 0.88);
-  cursor: zoom-out;
+  padding: 3rem 1.25rem;
+  text-align: center;
 }
-.lightbox.open { display: flex; }
-.lb-inner { text-align: center; }
-.lightbox img {
-  display: block;
-  margin: 0 auto;
-  max-width: 90vw;
-  max-height: 78vh;
-  border-radius: 12px;
-  border: 1px solid var(--line);
-}
-.lb-cap { margin-top: 14px; }
-.lb-title { display: block; color: var(--accent); font-size: 1rem; }
-.lb-phrase {
-  display: block;
-  margin-top: 4px;
-  color: var(--muted);
-  font-size: 0.82rem;
-  font-style: italic;
+.home h1 { font-size: clamp(2.75rem, 10vw, 6rem); }
+.home .bio { max-width: 27em; margin-top: 1.25rem; text-wrap: balance; }
+.home .molar { display: block; width: min(15rem, 62vw); height: auto; margin: 2.25rem 0; }
+.home nav { justify-content: center; }
+.home .contact {
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--line);
 }
 
+/* ---- inner pages: one left-aligned column ---- */
+.page { max-width: 35rem; margin: 0 auto; padding: 2rem 1.25rem 6rem; }
+.page > header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 1.5rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--line);
+}
+.page > header > a { padding: 0.3rem 0; color: var(--text); }
+.page h1 { margin: 4rem 0 2.5rem; }
+
+.entries { list-style: none; margin: 0; padding: 0; }
+.entries li { padding: 1.25rem 0; border-top: 1px solid var(--line); }
+.entries li:last-child { border-bottom: 1px solid var(--line); }
+.entries p { margin-top: 0.2rem; color: var(--muted); }
+.after { margin-top: 2rem; }
+
+.books { list-style: none; margin: 0; padding: 0; line-height: 2.2; }
+
+/* ---- notes ---- */
+.note h1 { margin-bottom: 0.75rem; font-size: clamp(2.5rem, 7vw, 3.25rem); }
+.note .date { margin-bottom: 2.5rem; color: var(--muted); }
+.note .body p { margin-bottom: 1.25rem; }
+.note .body h2 { margin: 2.25rem 0 0.5rem; }
+.note .references { margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--line); }
+.note .references ol { margin: 0.75rem 0 0; padding-left: 1.5rem; }
+.note .references li { margin-bottom: 0.5rem; overflow-wrap: anywhere; }
